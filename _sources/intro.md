@@ -1,0 +1,5 @@
+# Predicción del módulo de elasticidad del concreto mediante modelos clásicos de machine learning
+
+## Abstract
+
+Este trabajo desarrolla y compara ocho modelos clásicos de machine learning (Ridge, KNN, SVR, Random Forest, Extra Trees, XGBoost, LightGBM y CatBoost) para predecir el módulo de elasticidad del concreto a partir de dieciocho variables de composición de la mezcla, sobre un conjunto de 538 observaciones experimentales. Los tres modelos basados en potenciación del gradiente conforman un grupo estadísticamente equivalente (Friedman, Nemenyi y Diebold-Mariano), con un desempeño de prueba entre R² = 0.894 y 0.915, situado entre 2.3 y 2.5 veces el piso de error irreducible estimado a partir de réplicas experimentales. El hallazgo más robusto es interpretativo: la fracción de agregado fino domina la predicción en las cinco arquitecturas de árbol evaluadas, con dirección física estable y confirmada de forma independiente mediante SHAP e importancia por permutación, seguida del contenido de agua en sentido inverso.
