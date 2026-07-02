@@ -66,7 +66,7 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = '02_Preprocesamiento';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="3. Modelos Clasicos de Machine Learning" href="03_Modelos_ML.html" />
+    <link rel="next" title="3. Modelos Clásicos de Machine Learning" href="03_Modelos_ML.html" />
     <link rel="prev" title="1. Análisis Exploratorio de Datos (EDA)" href="01_EDA.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -161,8 +161,8 @@ const thebe_selector_output = ".output, .cell_output"
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_EDA.html">1. Análisis Exploratorio de Datos (EDA)</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Preprocesamiento</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clasicos de Machine Learning</a></li>
-<li class="toctree-l1"><a class="reference internal" href="04_Comparacion_final.html">4. Comparacion final y consolidacion de resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clásicos de Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_Comparacion_final.html">4. Comparación final y consolidación de resultados</a></li>
 </ul>
 
     </div>
@@ -356,7 +356,7 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decisiones-tomadas-con-base-en-el-eda">Decisiones tomadas con base en el EDA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-de-decisiones-tecnicas">Resumen de decisiones técnicas</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Sección 1 — Configuración global</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-y-verificacion-de-integridad">Sección 2 — Carga y verificación de integridad</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-ingenieria-de-caracteristicas-construccion-de-candidatos">Sección 3 — Ingeniería de características (construcción de candidatos)</a></li>
@@ -386,53 +386,40 @@ document.write(`
 <h1>2. Preprocesamiento<a class="headerlink" href="#preprocesamiento" title="Permalink to this heading">#</a></h1>
 <p><strong>Autor:</strong> Johan Díaz  |  <strong>Revisor:</strong> Ph.D. Lihki Rubio</p>
 <hr class="docutils" />
-<p>Este notebook implementa las decisiones de preprocesamiento derivadas del análisis
-exploratorio (<code class="docutils literal notranslate"><span class="pre">01_EDA.ipynb</span></code>) y deja listos los conjuntos de entrenamiento y prueba
-que alimentan el modelado. El flujo prioriza la trazabilidad de cada decisión y la
-prevención de fuga de información.</p>
-<p>El notebook persigue cuatro objetivos:</p>
+<p>En este notebook ejecuto las decisiones de preprocesamiento que definí tras concluir el análisis exploratorio (<code class="docutils literal notranslate"><span class="pre">01_EDA.ipynb</span></code>). Mi prioridad aquí ha sido doble: por un lado, dejar listos los conjuntos de entrenamiento y prueba para la fase de modelado y, por otro, garantizar una trazabilidad absoluta en cada paso, bloqueando de raíz cualquier posibilidad de fuga de información (<em>data leakage</em>).</p>
+<p>Para este flujo, he establecido cuatro pilares metodológicos:</p>
 <ol class="arabic simple">
-<li><p><strong>Prevención de fuga de información:</strong> la partición se realiza antes de cualquier
-transformación basada en estadísticos del conjunto, y el escalado se reajusta dentro
-de la validación cruzada del modelado.</p></li>
-<li><p><strong>Decisión de variables basada en evidencia:</strong> se construyen tres ratios candidatos
-de ingeniería de características y su permanencia se decide mediante un experimento
-de ablación por validación cruzada sobre el conjunto de entrenamiento, no por
-intuición ni por comparación en el conjunto de prueba.</p></li>
-<li><p><strong>Estabilidad numérica:</strong> escalado robusto frente a valores extremos, basado en
-mediana e IQR.</p></li>
-<li><p><strong>Conservación de las variables originales:</strong> pese a la multicolinealidad esperada
-por construcción (VIF infinito en cinco predictores ligados a la identidad de balance
-de masa, y módulos casi colineales), se conservan las variables originales. Los
-modelos de árboles —núcleo del estudio— son robustos a la redundancia, y los modelos
-lineales reciben regularización.</p></li>
+<li><p><strong>Prevención estricta de fuga de información:</strong> He realizado la partición de los datos antes de aplicar cualquier transformación basada en estadísticos globales. Además, el escalado queda integrado dentro del proceso de validación cruzada para asegurar que el modelo aprenda únicamente de lo permitido.</p></li>
+<li><p><strong>Selección de variables basada en evidencia, no en intuición:</strong> He diseñado tres ratios técnicos de ingeniería de características, pero su permanencia en el modelo no es caprichosa. La he supeditado a los resultados de un experimento de ablación mediante validación cruzada sobre el conjunto de entrenamiento. Si la evidencia no respalda su inclusión, quedan fuera.</p></li>
+<li><p><strong>Robustez ante valores extremos:</strong> He optado por un escalado basado en mediana e IQR (<code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code>), garantizando que la distribución del grueso de los datos no se vea comprimida por la presencia de valores atípicos.</p></li>
+<li><p><strong>Respeto a la integridad del diseño experimental:</strong> Aunque detecté multicolinealidad (VIF infinito en predictores ligados a la identidad de balance de masa), he decidido conservar las variables originales. Entiendo la redundancia como una propiedad del diseño experimental, no como un error. Los modelos de árboles —que son el núcleo de este estudio— operan sin problemas ante esta redundancia, mientras que para los modelos lineales he aplicado técnicas de regularización.</p></li>
 </ol>
-<section id="decisiones-tomadas-con-base-en-el-eda">
-<h2>Decisiones tomadas con base en el EDA<a class="headerlink" href="#decisiones-tomadas-con-base-en-el-eda" title="Permalink to this heading">#</a></h2>
+<section id="resumen-de-decisiones-tecnicas">
+<h2>Resumen de decisiones técnicas<a class="headerlink" href="#resumen-de-decisiones-tecnicas" title="Permalink to this heading">#</a></h2>
 <table class="table">
 <thead>
-<tr class="row-odd"><th class="head text-left"><p>Decisión</p></th>
-<th class="head text-left"><p>Justificación técnica</p></th>
+<tr class="row-odd"><th class="head"><p>Decisión</p></th>
+<th class="head"><p>Justificación técnica</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-left"><p><strong>No eliminar outliers</strong></p></td>
-<td class="text-left"><p>Las tasas altas de atípicos son artefacto de inflación en cero, no datos sucios. Se conservan y se gestiona su impacto con <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code>.</p></td>
+<tr class="row-even"><td><p><strong>Outliers: conservación</strong></p></td>
+<td><p>Las tasas de atípicos son artefacto de la naturaleza de los materiales, no datos erróneos. Gestiono su impacto mediante <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> en lugar de eliminarlos.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><strong>Conservación de variables originales</strong></p></td>
-<td class="text-left"><p>La multicolinealidad es esperable por construcción. Los modelos de árboles toleran la redundancia; los lineales reciben regularización.</p></td>
+<tr class="row-odd"><td><p><strong>Predictores: conservación</strong></p></td>
+<td><p>La multicolinealidad es inherente por construcción. Los modelos de árboles son robustos a ella; los lineales la gestionan mediante regularización.</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><strong>Feature engineering como hipótesis</strong></p></td>
-<td class="text-left"><p>Se crean tres ratios técnicos y se someten a un experimento de ablación. Su inclusión solo se acepta si la evidencia en validación cruzada la respalda.</p></td>
+<tr class="row-even"><td><p><strong>Ingeniería de variables</strong></p></td>
+<td><p>He diseñado tres ratios técnicos y los he sometido a un experimento de ablación. Solo los incluyo si la validación cruzada demuestra una mejora real.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><strong>Partición antes del escalado</strong></p></td>
-<td class="text-left"><p>La división se realiza antes de cualquier transformación basada en estadísticos del conjunto.</p></td>
+<tr class="row-odd"><td><p><strong>Flujo de partición</strong></p></td>
+<td><p>La división ocurre antes de cualquier cálculo estadístico para evitar sesgos.</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><strong>Escalado robusto</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> (mediana / IQR) para evitar que los valores extremos compriman la distribución del resto.</p></td>
+<tr class="row-even"><td><p><strong>Estrategia de escalado</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> (mediana / IQR) para preservar la escala del resto de la muestra ante valores extremos.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><strong>Métricas</strong></p></td>
-<td class="text-left"><p>MSE para la optimización en validación cruzada; R², MAE, RMSE e índice a20 para el reporte (a20 se implementa en el modelado).</p></td>
+<tr class="row-odd"><td><p><strong>Métricas</strong></p></td>
+<td><p>MSE como criterio de optimización en validación cruzada; R², MAE, RMSE e índice a20 para el reporte final de desempeño.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1726,7 +1713,7 @@ Reporte guardado -&gt; 02_Preprocesamiento/04_reporte_preprocesamiento.csv
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">3. Modelos Clasicos de Machine Learning</p>
+        <p class="prev-next-title">3. Modelos Clásicos de Machine Learning</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1748,7 +1735,7 @@ Reporte guardado -&gt; 02_Preprocesamiento/04_reporte_preprocesamiento.csv
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decisiones-tomadas-con-base-en-el-eda">Decisiones tomadas con base en el EDA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-de-decisiones-tecnicas">Resumen de decisiones técnicas</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Sección 1 — Configuración global</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-y-verificacion-de-integridad">Sección 2 — Carga y verificación de integridad</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-ingenieria-de-caracteristicas-construccion-de-candidatos">Sección 3 — Ingeniería de características (construcción de candidatos)</a></li>

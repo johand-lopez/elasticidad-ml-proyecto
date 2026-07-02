@@ -9,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
-    <title>4. Comparacion final y consolidacion de resultados &#8212; My sample book</title>
+    <title>4. Comparación final y consolidación de resultados &#8212; My sample book</title>
   
   
   
@@ -64,7 +64,7 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = '04_Comparacion_final';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="3. Modelos Clasicos de Machine Learning" href="03_Modelos_ML.html" />
+    <link rel="prev" title="3. Modelos Clásicos de Machine Learning" href="03_Modelos_ML.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -158,8 +158,8 @@ const thebe_selector_output = ".output, .cell_output"
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_EDA.html">1. Análisis Exploratorio de Datos (EDA)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_Preprocesamiento.html">2. Preprocesamiento</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clasicos de Machine Learning</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">4. Comparacion final y consolidacion de resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clásicos de Machine Learning</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">4. Comparación final y consolidación de resultados</a></li>
 </ul>
 
     </div>
@@ -343,7 +343,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>4. Comparacion final y consolidacion de resultados</h1>
+    <h1>4. Comparación final y consolidación de resultados</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -353,16 +353,15 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposito-y-alcance">Propósito y alcance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-y-rutas">Seccion 1 — Configuracion y rutas</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-de-artefactos-y-verificacion-de-integridad">Seccion 2 — Carga de artefactos y verificacion de integridad</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-tabla-maestra-de-desempeno">Seccion 3 — Tabla maestra de desempeno</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-tabla-maestra-de-desempeno">Seccion 3 — Tabla maestra de desempeño</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-figura-resumen-comparativa">Seccion 4 — Figura resumen comparativa</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-consolidacion-de-la-comparacion-estadistica">Seccion 5 — Consolidacion de la comparacion estadistica</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-error-frente-al-piso-de-error-irreducible">Seccion 6 — Error frente al piso de error irreducible</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-sintesis-de-interpretabilidad">Seccion 7 — Sintesis de interpretabilidad</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-modelos-recomendados-y-criterios-de-desempate">Seccion 8 — Modelos recomendados y criterios de desempate</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-limitaciones-y-alcance">Seccion 9 — Limitaciones y alcance</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-conclusiones-del-estudio">Seccion 10 — Conclusiones del estudio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-finales">8. Modelos finales</a></li>
 </ul>
             </nav>
         </div>
@@ -375,11 +374,15 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="comparacion-final-y-consolidacion-de-resultados">
-<h1>4. Comparacion final y consolidacion de resultados<a class="headerlink" href="#comparacion-final-y-consolidacion-de-resultados" title="Permalink to this heading">#</a></h1>
+<h1>4. Comparación final y consolidación de resultados<a class="headerlink" href="#comparacion-final-y-consolidacion-de-resultados" title="Permalink to this heading">#</a></h1>
 <p><strong>Autor:</strong> Johan Díaz  |  <strong>Revisor:</strong> Ph.D. Lihki Rubio</p>
-<p>Este notebook cierra el estudio. A diferencia de las fases anteriores, aqui no se entrena ni se reoptimiza ningun modelo: su funcion es consolidar en un unico lugar la evidencia generada en el modelado y ordenarla en la secuencia argumental con la que se reportaran los resultados. Toda metrica, intervalo de confianza, prueba estadistica y figura proviene de los artefactos exportados en la fase de modelado; el notebook se limita a leerlos, recomponer las tablas y figuras de sintesis, y dejar registrada la lectura final.</p>
-<p>La decision de no recalcular es deliberada. Reentrenar en esta etapa introduciria el riesgo de discrepancias entre notebooks por diferencias de semilla, version de librerias u orden de particiones, y romperia la trazabilidad. Las pruebas estadisticas que se rehacen aqui (Friedman, Nemenyi, Diebold-Mariano, diagrama de diferencias criticas) se reconstruyen a partir de los resultados por fold y de las predicciones ya guardadas, de modo que reproducen exactamente los valores de la fase de modelado sin volver a ajustar ningun estimador.</p>
-<p>La secuencia del notebook es: configuracion y carga de artefactos con verificacion de integridad, tabla maestra de desempeno, figura resumen comparativa, encuadre del error frente al piso irreducible, consolidacion de la comparacion estadistica, sintesis de interpretabilidad, analisis de generalizacion, modelos recomendados, y cierre con limitaciones y conclusiones del trabajo completo.</p>
+<hr class="docutils" />
+<section id="proposito-y-alcance">
+<h2>Propósito y alcance<a class="headerlink" href="#proposito-y-alcance" title="Permalink to this heading">#</a></h2>
+<p>Este notebook marca el cierre del estudio. A diferencia de las fases anteriores, he decidido no entrenar ni reoptimizar ningún modelo; mi objetivo aquí es consolidar, en un solo documento, la evidencia generada durante el modelado y estructurarla bajo la secuencia argumental que define los resultados de esta investigación. Cada métrica, intervalo de confianza, prueba estadística y figura que presento proviene directamente de los artefactos que exporté anteriormente. Mi labor en este paso es de síntesis rigurosa y lectura final de los hallazgos.</p>
+<p>He tomado la decisión deliberada de no recalcular ningún modelo en esta etapa. Reentrenar ahora introduciría un riesgo innecesario de discrepancias —ya sea por variaciones en las semillas aleatorias, versiones de librerías u orden de las particiones— lo cual comprometería la trazabilidad técnica que he construido. Las pruebas estadísticas que presento (Friedman, Nemenyi, Diebold-Mariano y el diagrama de diferencias críticas) las he reconstruido a partir de los resultados por <em>fold</em> y las predicciones guardadas, asegurando que los valores sean un reflejo exacto y reproducible de lo obtenido en la fase de modelado.</p>
+<p>La estructura que he diseñado para este cierre comprende: la configuración y verificación de integridad de los artefactos, la construcción de la tabla maestra de desempeño, la figura resumen comparativa, el encuadre del error frente al “piso irreducible”, la consolidación del análisis estadístico, la síntesis de la interpretabilidad y el análisis de generalización. Finalizo con una propuesta de modelos recomendados, acompañada de una reflexión transparente sobre las limitaciones y conclusiones del trabajo completo.</p>
+</section>
 <section id="seccion-1-configuracion-y-rutas">
 <h2>Seccion 1 — Configuracion y rutas<a class="headerlink" href="#seccion-1-configuracion-y-rutas" title="Permalink to this heading">#</a></h2>
 <p>Se cargan las librerias necesarias para lectura de artefactos y visualizacion, y se definen las rutas a las carpetas de preprocesamiento y de modelado, desde donde se leeran las tablas, los objetos serializados y las figuras. No se importan librerias de entrenamiento porque en esta fase no se ajusta ningun modelo.</p>
@@ -530,7 +533,7 @@ Piso irreducible -&gt; MAE: 699.4 MPa | RMSE: 983.3 MPa
 <p><strong>Interpretacion.</strong> Las siete verificaciones se superan y el estado global queda confirmado, lo que asegura que todas las fuentes describen el mismo experimento: los ocho modelos esperados, las 108 observaciones de prueba con indices identicos en cada CSV por modelo, las treinta particiones de la validacion cruzada repetida y los dieciocho predictores acordados. El piso de error irreducible se recupera correctamente en 699.4 MPa para el MAE y 983.3 MPa para el RMSE, valores que serviran mas adelante como referencia para juzgar la magnitud del error de los modelos. Con la integridad garantizada, la consolidacion posterior se realiza sobre material coherente y reproducible, sin necesidad de reentrenar.</p>
 </section>
 <section id="seccion-3-tabla-maestra-de-desempeno">
-<h2>Seccion 3 — Tabla maestra de desempeno<a class="headerlink" href="#seccion-3-tabla-maestra-de-desempeno" title="Permalink to this heading">#</a></h2>
+<h2>Seccion 3 — Tabla maestra de desempeño<a class="headerlink" href="#seccion-3-tabla-maestra-de-desempeno" title="Permalink to this heading">#</a></h2>
 <p>Se construye la tabla central del estudio, que reune en una sola vista el desempeno de los ocho modelos. Para cada modelo se reportan las cuatro metricas sobre el conjunto de prueba (R2, MAE, RMSE e indice a20) acompanadas de su intervalo de confianza al 95% por bootstrap, y la mediana del R2 en validacion cruzada repetida con su rango intercuartilico. La inclusion conjunta del desempeno en prueba y en validacion cruzada permite distinguir el resultado puntual de la estabilidad del modelo a traves de particiones, y los intervalos hacen explicita la incertidumbre asociada a cada estimacion. La tabla se ordena por R2 de prueba en orden descendente.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1253,9 +1256,16 @@ LightGBM CatBoost  1.060398 0.291351
 <p>Por debajo, el contenido de agua se consolida como el segundo impulsor en los modelos de potenciacion y en Random Forest, con un rango medio de 2.6 en la concordancia por permutacion, y la fraccion de agregado grueso lo sigue de cerca (3.2). El conjunto formado por la fraccion de agregado fino, el agua, la fraccion de agregado grueso y la relacion agua-aglomerante constituye un nucleo de variables que se mantiene en las primeras posiciones con independencia del algoritmo. ExtraTrees vuelve a comportarse como el caso atipico: es el unico modelo donde el agua desciende de forma marcada, coherente con su memorizacion ya senalada y con una atribucion menos estable.</p>
 <p>Las direcciones de los efectos, leidas a partir del color en los diagramas SHAP, son estables y fisicamente coherentes en todos los modelos: una mayor fraccion de agregado fino se asocia a un modulo mayor, mientras que un mayor contenido de agua y una relacion agua-aglomerante mas alta lo reducen. Esta convergencia, tanto en la jerarquia de variables como en el sentido de su efecto, es la que permite pasar de un resultado meramente predictivo a una interpretacion del fenomeno con sustento fisico.</p>
 </section>
-<section id="seccion-8-modelos-recomendados-y-criterios-de-desempate">
-<h2>Seccion 8 — Modelos recomendados y criterios de desempate<a class="headerlink" href="#seccion-8-modelos-recomendados-y-criterios-de-desempate" title="Permalink to this heading">#</a></h2>
-<p>A partir de toda la evidencia anterior se formula la recomendacion. Dado que las pruebas estadisticas no permiten distinguir entre los tres modelos de potenciacion, la recomendacion no apunta a un unico modelo sino a esa familia, y la eleccion entre sus integrantes se apoya en criterios secundarios. Se reune en una tabla el desempeno puntual, la posicion en validacion cruzada y la brecha de sobreajuste de los tres modelos, que son los elementos sobre los que descansa el desempate.</p>
+<section id="modelos-finales">
+<h2>8. Modelos finales<a class="headerlink" href="#modelos-finales" title="Permalink to this heading">#</a></h2>
+<p>A partir de la evidencia consolidada, he formulado mi recomendación técnica. Un hallazgo fundamental de este estudio es que, bajo el rigor de las pruebas estadísticas (Nemenyi/Diebold-Mariano), no existe una diferencia significativa entre los tres modelos de <em>boosting</em> evaluados. Por tanto, mi recomendación no se limita a un modelo específico, sino a esta familia de algoritmos en su conjunto.</p>
+<p>Para dirimir esta equivalencia estadística y elegir el modelo final, he ido más allá de la métrica de error pura, apoyándome en criterios secundarios de robustez y operatividad. En la tabla siguiente presento una comparativa integral que reúne:</p>
+<ul class="simple">
+<li><p><strong>Desempeño puntual:</strong> La precisión base sobre el conjunto de prueba.</p></li>
+<li><p><strong>Consistencia en validación cruzada:</strong> La posición jerárquica del modelo tras las iteraciones de <em>RepeatedKFold</em>.</p></li>
+<li><p><strong>Brecha de sobreajuste (<em>overfitting gap</em>):</strong> La diferencia de error entre entrenamiento y prueba, un indicador clave para garantizar que el modelo aprendido generaliza correctamente ante datos nuevos.</p></li>
+</ul>
+<p>Estos tres pilares son los que sostienen mi criterio de desempate. Mi intención al presentarlo así es demostrar que la selección final es una decisión de ingeniería informada, que equilibra el rendimiento predictivo con la estabilidad y la capacidad de generalización que exigimos para aplicaciones.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mapa_r2</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">tabla_test_ic</span><span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">],</span> <span class="n">tabla_test_ic</span><span class="p">[</span><span class="s2">&quot;R2&quot;</span><span class="p">]))</span>
@@ -1336,23 +1346,7 @@ LightGBM CatBoost  1.060398 0.291351
 </div></div></div>
 </div>
 <p><strong>Interpretacion.</strong> La tabla de desempate hace explicito el balance entre los tres modelos equivalentes. CatBoost ofrece el mejor desempeno sobre el conjunto de prueba, con el mayor R2 (0.9152) y el menor MAE (1610 MPa), y ademas la menor brecha entre entrenamiento y prueba (0.063), lo que indica el menor sobreajuste de los tres. XGBoost, en cambio, encabeza el ordenamiento en validacion cruzada con el mejor rango medio (1.80) y la mayor mediana de R2 (0.8743), a costa de una brecha algo mayor (0.086) y un error puntual ligeramente superior. LightGBM ocupa una posicion intermedia en casi todos los criterios, con la particularidad de presentar la mayor brecha de los tres (0.099).</p>
-<p>La eleccion, por tanto, depende del criterio que se priorice y no de una superioridad global de ningun modelo. Si el interes recae en el desempeno sobre datos no vistos y en la robustez frente al sobreajuste, CatBoost es la opcion preferible; si se prioriza la estabilidad a traves de particiones, medida por el rango en validacion cruzada, XGBoost lo aventaja. Dado que las pruebas estadisticas no permiten separar a los tres, cualquiera es defendible como modelo final, y la recomendacion mas prudente es reportar el grupo completo y justificar la seleccion concreta por el criterio que mejor se ajuste al objetivo de aplicacion. Bajo un principio de parsimonia y reproducibilidad, CatBoost reune el mejor compromiso entre error puntual y control del sobreajuste, lo que lo hace una eleccion razonable cuando se requiere designar un unico modelo.</p>
-</section>
-<section id="seccion-9-limitaciones-y-alcance">
-<h2>Seccion 9 — Limitaciones y alcance<a class="headerlink" href="#seccion-9-limitaciones-y-alcance" title="Permalink to this heading">#</a></h2>
-<p>El alcance de las conclusiones esta delimitado por varias consideraciones que conviene declarar con transparencia.</p>
-<p>La primera es de naturaleza predictiva. Todos los modelos muestran una subprediccion sistematica en el extremo superior del rango del modulo, es decir, tienden a quedar por debajo del valor real en las mezclas de mayor rigidez. Este comportamiento, comun a las distintas familias, sugiere una menor densidad de observaciones en ese extremo y acota la confianza con que pueden extrapolarse las predicciones hacia valores altos.</p>
-<p>La segunda se refiere a la interpretabilidad. La importancia por permutacion debe leerse con cautela en presencia de la multicolinealidad estructural del conjunto: resulta poco fiable en los modelos lineales y, en KNN, al depender de una metrica de distancia, no admite una interpretacion directa, razon por la cual el analisis de importancia se concentra en los modelos de arbol. De forma analoga, los graficos de dependencia parcial suponen independencia entre variables al marginalizar, supuesto que no se cumple para las variables ligadas por las identidades de balance de masa; por ello la lectura de direcciones fisicas se apoya principalmente en los valores SHAP, que respetan la estructura de dependencia de los datos.</p>
-<p>La tercera tiene que ver con la cantidad de datos. Las curvas de aprendizaje de los modelos de potenciacion no alcanzan una meseta, lo que indica que el desempeno esta limitado por el tamano de la muestra y no por la capacidad de los modelos, de modo que es razonable esperar mejoras con un conjunto de entrenamiento mayor. En la misma linea, KNN y ExtraTrees exhiben una memorizacion casi perfecta del conjunto de entrenamiento, con un error por debajo del piso irreducible en esa particion; su desempeno en entrenamiento no es informativo y la evaluacion debe descansar enteramente en los datos no vistos y en la validacion cruzada.</p>
-<p>Finalmente, la multicolinealidad del conjunto es una propiedad de construccion, derivada de las identidades algebraicas entre las variables de la mezcla, y no un defecto de los datos. Su presencia no invalida la capacidad predictiva de los modelos no lineales, pero condiciona, como se ha senalado, la forma en que pueden interpretarse las contribuciones individuales de variables algebraicamente relacionadas.</p>
-</section>
-<section id="seccion-10-conclusiones-del-estudio">
-<h2>Seccion 10 — Conclusiones del estudio<a class="headerlink" href="#seccion-10-conclusiones-del-estudio" title="Permalink to this heading">#</a></h2>
-<p>El estudio partio de la necesidad de reconstruir, con criterio metodologico, un flujo de prediccion del modulo de elasticidad a partir de la composicion de la mezcla, y llega a un conjunto de conclusiones respaldadas por la evidencia consolidada en este notebook.</p>
-<p>En cuanto al desempeno predictivo, los modelos basados en potenciacion del gradiente constituyen el grupo de mejor comportamiento, con un R2 de prueba entre 0.894 y 0.915, un MAE entre 1610 y 1746 MPa y una proporcion a20 de 0.954 en los tres casos. El conjunto de pruebas estadisticas (Friedman, post-hoc de Nemenyi y Diebold-Mariano) junto con el solapamiento de los intervalos de confianza por bootstrap coincide en que las diferencias entre estos tres modelos no son estadisticamente significativas. El resultado no senala un unico mejor modelo, sino una familia equivalente dentro de la cual la eleccion puede apoyarse en criterios secundarios: CatBoost ofrece el menor error puntual y la menor brecha de sobreajuste, XGBoost encabeza el ordenamiento en validacion cruzada y resulta el mas eficiente en costo computacional, y LightGBM ocupa una posicion intermedia.</p>
-<p>La distancia entre los modelos lineales, con un R2 cercano a 0.32, y los no lineales, por encima de 0.89, cuantifica de forma directa la magnitud de la senal no lineal que vincula la composicion con el modulo, y respalda empiricamente tanto la decision de conservar el conjunto completo de variables como la de emplear modelos capaces de representar relaciones no lineales. Situado frente al piso de error irreducible estimado a partir de las replicas experimentales, el error de los mejores modelos permite dimensionar que proporcion del error total es potencialmente reducible y cual corresponde a la variabilidad intrinseca del fenomeno experimental.</p>
-<p>El hallazgo mas solido del trabajo es, sin embargo, de naturaleza interpretativa. La fraccion de agregado fino emerge como la variable dominante de forma practicamente unanime entre los modelos y las familias de algoritmos, y el contenido de agua se situa de manera consistente entre los impulsores principales en los modelos no lineales. Las direcciones de estos efectos son estables y fisicamente coherentes: una mayor fraccion de agregado fino se asocia a un modulo mayor, mientras que un mayor contenido de agua y una relacion agua-aglomerante mas alta lo desplazan a la baja. La convergencia de estas lecturas entre modelos construidos sobre principios distintos es lo que confiere credibilidad a la interpretacion y traslada el aporte del trabajo desde la sola capacidad de prediccion hacia una comprension del fenomeno.</p>
-<p>En conjunto, el estudio entrega una linea base solida, reproducible y estadisticamente fundamentada para la prediccion del modulo de elasticidad, con una identificacion clara de las variables determinantes y de las limitaciones que acotan su alcance, y deja establecido el material sobre el cual puede construirse la siguiente etapa del trabajo.</p>
+<p>La eleccion, por tanto, depende del criterio que se priorice y no de una superioridad global de ningun modelo. Si el interes recae en el desempeño sobre datos no vistos y en la robustez frente al sobreajuste, CatBoost es la opcion preferible; si se prioriza la estabilidad a traves de particiones, medida por el rango en validacion cruzada, XGBoost lo aventaja. Dado que las pruebas estadisticas no permiten separar a los tres, cualquiera es defendible como modelo final, y la recomendacion mas prudente es reportar el grupo completo y justificar la seleccion concreta por el criterio que mejor se ajuste al objetivo de aplicacion. Bajo un principio de parsimonia y reproducibilidad, CatBoost reune el mejor compromiso entre error puntual y control del sobreajuste, lo que lo hace una eleccion razonable cuando se requiere designar un unico modelo.</p>
 </section>
 </section>
 
@@ -1393,7 +1387,7 @@ LightGBM CatBoost  1.060398 0.291351
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">3. Modelos Clasicos de Machine Learning</p>
+        <p class="prev-next-title">3. Modelos Clásicos de Machine Learning</p>
       </div>
     </a>
 </div></div>
@@ -1414,16 +1408,15 @@ LightGBM CatBoost  1.060398 0.291351
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposito-y-alcance">Propósito y alcance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-y-rutas">Seccion 1 — Configuracion y rutas</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-de-artefactos-y-verificacion-de-integridad">Seccion 2 — Carga de artefactos y verificacion de integridad</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-tabla-maestra-de-desempeno">Seccion 3 — Tabla maestra de desempeno</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-tabla-maestra-de-desempeno">Seccion 3 — Tabla maestra de desempeño</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-figura-resumen-comparativa">Seccion 4 — Figura resumen comparativa</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-consolidacion-de-la-comparacion-estadistica">Seccion 5 — Consolidacion de la comparacion estadistica</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-error-frente-al-piso-de-error-irreducible">Seccion 6 — Error frente al piso de error irreducible</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-sintesis-de-interpretabilidad">Seccion 7 — Sintesis de interpretabilidad</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-modelos-recomendados-y-criterios-de-desempate">Seccion 8 — Modelos recomendados y criterios de desempate</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-limitaciones-y-alcance">Seccion 9 — Limitaciones y alcance</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-conclusiones-del-estudio">Seccion 10 — Conclusiones del estudio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos-finales">8. Modelos finales</a></li>
 </ul>
   </nav></div>
 

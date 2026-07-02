@@ -158,8 +158,8 @@ const thebe_selector_output = ".output, .cell_output"
         <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_EDA.html">1. Análisis Exploratorio de Datos (EDA)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_Preprocesamiento.html">2. Preprocesamiento</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clasicos de Machine Learning</a></li>
-<li class="toctree-l1"><a class="reference internal" href="04_Comparacion_final.html">4. Comparacion final y consolidacion de resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clásicos de Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_Comparacion_final.html">4. Comparación final y consolidación de resultados</a></li>
 </ul>
 
     </div>
@@ -367,9 +367,13 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="prediccion-del-modulo-de-elasticidad-del-concreto-mediante-modelos-clasicos-de-machine-learning">
 <h1>Predicción del módulo de elasticidad del concreto mediante modelos clásicos de machine learning<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto-mediante-modelos-clasicos-de-machine-learning" title="Permalink to this heading">#</a></h1>
+<p><strong>Autor:</strong> Johan Díaz  |  <strong>Revisor:</strong> Ph.D. Lihki Rubio</p>
+<p><strong>Fecha:</strong> Julio, 2026</p>
+<hr class="docutils" />
 <section id="abstract">
 <h2>Abstract<a class="headerlink" href="#abstract" title="Permalink to this heading">#</a></h2>
-<p>Este trabajo desarrolla y compara ocho modelos clásicos de machine learning (Ridge, KNN, SVR, Random Forest, Extra Trees, XGBoost, LightGBM y CatBoost) para predecir el módulo de elasticidad del concreto a partir de dieciocho variables de composición de la mezcla, sobre un conjunto de 538 observaciones experimentales. Los tres modelos basados en potenciación del gradiente conforman un grupo estadísticamente equivalente (Friedman, Nemenyi y Diebold-Mariano), con un desempeño de prueba entre R² = 0.894 y 0.915, situado entre 2.3 y 2.5 veces el piso de error irreducible estimado a partir de réplicas experimentales. El hallazgo más robusto es interpretativo: la fracción de agregado fino domina la predicción en las cinco arquitecturas de árbol evaluadas, con dirección física estable y confirmada de forma independiente mediante SHAP e importancia por permutación, seguida del contenido de agua en sentido inverso.</p>
+<p>Este trabajo desarrolla y compara ocho modelos clásicos de <em>machine learning</em> (Ridge, KNN, SVR, Random Forest, Extra Trees, XGBoost, LightGBM y CatBoost) para predecir el módulo de elasticidad del concreto. El estudio utiliza un conjunto de 538 observaciones experimentales y dieciocho variables de composición de la mezcla.</p>
+<p>El protocolo metodológico se fundamenta en un flujo de trabajo riguroso que abarca desde el análisis exploratorio de datos y la ingeniería de características basada en la validación cruzada para evitar la fuga de información— hasta la evaluación comparativa mediante pruebas estadísticas robustas (Friedman, Nemenyi y Diebold-Mariano). El estudio integra además técnicas de interpretabilidad, como SHAP e importancia por permutación, para analizar la estabilidad física de las variables predictoras y garantizar la coherencia del modelo frente a los principios de la ingeniería de materiales.</p>
 </section>
 <div class="toctree-wrapper compound">
 </div>

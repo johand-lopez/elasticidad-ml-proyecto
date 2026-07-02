@@ -161,8 +161,8 @@ const thebe_selector_output = ".output, .cell_output"
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Análisis Exploratorio de Datos (EDA)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_Preprocesamiento.html">2. Preprocesamiento</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clasicos de Machine Learning</a></li>
-<li class="toctree-l1"><a class="reference internal" href="04_Comparacion_final.html">4. Comparacion final y consolidacion de resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clásicos de Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_Comparacion_final.html">4. Comparación final y consolidación de resultados</a></li>
 </ul>
 
     </div>
@@ -431,35 +431,21 @@ document.write(`
 <hr class="docutils" />
 <section id="proposito-y-alcance">
 <h2>Propósito y alcance<a class="headerlink" href="#proposito-y-alcance" title="Permalink to this heading">#</a></h2>
-<p>Este notebook abre el flujo de trabajo y se ocupa de caracterizar el conjunto de
-datos experimentales de mezclas de concreto antes de cualquier modelado. La lógica
-es diagnóstica: comprender la estructura, la calidad y las relaciones internas de
-las variables permite tomar decisiones de preprocesamiento y modelado con
-fundamento, no por inercia.</p>
-<p>El análisis responde a un conjunto de preguntas concretas:</p>
+<p>Este notebook marca el inicio del flujo de trabajo. Mi objetivo aquí es caracterizar a fondo el conjunto de datos experimentales de las mezclas de concreto antes de proceder con el modelado. He planteado este análisis con un enfoque puramente diagnóstico</p>
+<p>Para estructurar este diagnóstico, me he propuesto responder a las siguientes preguntas clave:</p>
 <ul class="simple">
-<li><p>¿Existen registros duplicados que deban depurarse antes de particionar?</p></li>
-<li><p>¿Cómo se distribuye la variable objetivo <code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code> y qué métricas de
-evaluación son apropiadas a la luz de esa distribución?</p></li>
-<li><p>¿Qué predictores presentan valores atípicos y cuál es su naturaleza?</p></li>
-<li><p>¿Qué grado de dependencia lineal existe entre predictores y cuál es su origen?</p></li>
-<li><p>¿Qué dispersión irreducible introduce la repetibilidad experimental (filas con
-composición idéntica y respuesta distinta)?</p></li>
-<li><p>¿Qué predictores se asocian estadísticamente con el módulo de elasticidad?</p></li>
+<li><p>¿Existen registros duplicados que deba depurar antes de cualquier partición?</p></li>
+<li><p>¿Cómo se distribuye la variable objetivo <code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code> y qué métricas de evaluación son las más apropiadas para esta distribución?</p></li>
+<li><p>¿Qué predictores presentan valores atípicos (outliers) y cuál es su naturaleza real?</p></li>
+<li><p>¿Qué grado de dependencia lineal existe entre los predictores y cuál es su origen físico?</p></li>
+<li><p>¿Qué nivel de dispersión irreducible introduce la repetibilidad experimental en filas con composición idéntica pero respuesta distinta?</p></li>
+<li><p>¿Qué predictores muestran una asociación estadística más clara con el módulo de elasticidad?</p></li>
 </ul>
 </section>
 <section id="encuadre-metodologico">
 <h2>Encuadre metodológico<a class="headerlink" href="#encuadre-metodologico" title="Permalink to this heading">#</a></h2>
-<p>La multicolinealidad observada en este dataset es <strong>esperada y normal por
-construcción</strong>: varias variables son derivadas (módulos químicos calculados a
-partir de óxidos, contenidos cementantes agregados) y, por tanto, dependen
-algebraicamente de otras. No se trata como un defecto a corregir, sino como una
-propiedad del diseño experimental que se reporta y cuyo origen se nombra
-explícitamente. Los predictores se conservan en su totalidad para la etapa de
-modelado, apoyados en que los modelos basados en árboles —núcleo del estudio—
-toleran predictores redundantes sin penalización. La justificación empírica de
-conservar o reducir variables se difiere a los notebooks de modelado, donde se
-evalúa mediante validación cruzada y no sobre el conjunto de prueba.</p>
+<p>Es importante señalar que la multicolinealidad observada en este dataset es <strong>esperada y normal por construcción</strong>. Dado que varias variables son derivadas, estas dependen algebraicamente de otras. Por ello, no trato este fenómeno como un defecto que deba corregirse ciegamente, sino como una propiedad inherente al diseño experimental que identifico y explico explícitamente.</p>
+<p>He decidido conservar la totalidad de los predictores para la etapa de modelado, basándome en que los modelos basados en árboles —que constituyen el núcleo de este estudio— toleran eficazmente predictores redundantes sin penalización significativa. La decisión final sobre si reducir o no este conjunto de variables no la tomaré por intuición, sino que la he diferido a las etapas de modelado, donde la evaluaré rigurosamente mediante validación cruzada y nunca sobre el conjunto de prueba (test set), garantizando así la integridad metodológica.</p>
 </section>
 <section id="seccion-1-configuracion-global">
 <h2>Sección 1 — Configuración global<a class="headerlink" href="#seccion-1-configuracion-global" title="Permalink to this heading">#</a></h2>
@@ -920,11 +906,6 @@ medianas.</p></li>
 <p>La conclusión es única y se deriva de un solo p-valor (Shapiro-Wilk), que se
 almacena para reutilizarse de forma consistente en el resto del notebook y en los
 notebooks posteriores. Esto evita las discrepancias de redacción entre celdas.</p>
-<p><strong>Nota sobre métricas:</strong> independientemente del resultado, en este dominio MAE,
-RMSE y R² son métricas de reporte estándar; el <strong>a20-index</strong> se incorpora en la
-etapa de modelado (<code class="docutils literal notranslate"><span class="pre">03_Modelos_ML.ipynb</span></code>) por ser un indicador relativo
-ampliamente utilizado en la evaluación de modelos predictivos en este dominio. La métrica de optimización en
-validación cruzada es el MSE.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">objetivo</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">]</span>
